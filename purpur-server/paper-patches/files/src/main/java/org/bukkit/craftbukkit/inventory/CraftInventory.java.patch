@@ -1,0 +1,13 @@
+--- a/src/main/java/org/bukkit/craftbukkit/inventory/CraftInventory.java
++++ b/src/main/java/org/bukkit/craftbukkit/inventory/CraftInventory.java
+@@ -542,7 +542,9 @@
+ 
+     @Override
+     public InventoryHolder getHolder() {
+-        return this.inventory.getOwner();
++        return this.inventory instanceof net.minecraft.world.level.block.entity.BlockEntity blockEntity
++            ? blockEntity.getOwner(false) // Purpur - avoid copying block entity contents just to resolve the holder
++            : this.inventory.getOwner();
+     }
+ 
+     // Paper start - getHolder without snapshot
