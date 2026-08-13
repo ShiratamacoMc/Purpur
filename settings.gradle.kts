@@ -63,7 +63,7 @@ gradle.lifecycle.beforeProject {
     val versionString = if (purpurBuildNumber == null) {
         "$mcVersion.local-SNAPSHOT"
     } else {
-        "$mcVersion.build.$purpurBuildNumber-${purpurChannel.lowercase()}"
+        "$mcVersion-build.$purpurBuildNumber-${purpurChannel.lowercase()}"
     }
     version = versionString
 }
