@@ -58,12 +58,8 @@ fun optionalInclude(name: String, op: (ProjectDescriptor.() -> Unit)? = null) {
 
 gradle.lifecycle.beforeProject {
     val mcVersion = providers.gradleProperty("mcVersion").get().trim()
-    val purpurChannel = providers.gradleProperty("channel").get().trim()
-    val purpurBuildNumber = providers.environmentVariable("BUILD_NUMBER").orNull?.trim()?.toInt()
-    val versionString = if (purpurBuildNumber == null) {
-        "$mcVersion.local-SNAPSHOT"
-    } else {
-        "$mcVersion-build.$purpurBuildNumber-${purpurChannel.lowercase()}"
-    }
-    version = versionString
+    // Keep Bukkit.getBukkitVersion() strictly numeric for plugins that parse
+    // the modern three-component Minecraft version with Integer.parseInt().
+    // CI build metadata remains available through the jar manifest.
+    version = mcVersion
 }
